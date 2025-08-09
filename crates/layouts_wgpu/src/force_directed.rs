@@ -96,7 +96,7 @@ impl LayoutAlgorithmGpu for ForceDirectedGpu {
             device,
             "Positions",
             &initial_positions,
-            wgpu::BufferUsages::STORAGE | wgpu::BufferUsages::COPY_DST,
+            wgpu::BufferUsages::STORAGE | wgpu::BufferUsages::COPY_DST | wgpu::BufferUsages::VERTEX,
         ));
 
         let initial_velocities: Vec<[f32; 3]> = vec![[0.0, 0.0, 0.0]; node_count as usize];

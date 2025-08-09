@@ -21,11 +21,16 @@ pub struct GraphRenderer {
     // GPU resources
     uniform_buffer: Option<Buffer>,
     uniform_bind_group: Option<BindGroup>,
+    uniform_bind_group_layout: Option<BindGroupLayout>,
 
     // Mesh data for instanced rendering
     sphere_vertex_buffer: Option<Buffer>,
     sphere_index_buffer: Option<Buffer>,
     sphere_index_count: u32,
+
+    // Graph data
+    node_count: u32,
+    instance_buffer: Option<Buffer>,
 }
 
 impl GraphRenderer {
@@ -103,9 +108,12 @@ impl GraphRenderer {
             edge_pipeline: None,
             uniform_buffer: None,
             uniform_bind_group: None,
+            uniform_bind_group_layout: None,
             sphere_vertex_buffer: None,
             sphere_index_buffer: None,
             sphere_index_count: 0,
+            node_count: 0,
+            instance_buffer: None,
         })
     }
 
@@ -130,12 +138,18 @@ impl GraphRenderer {
         }
     }
 
-    pub fn init_pipelines(&mut self, _graph: &Graph) {
+    pub fn init_pipelines(&mut self, graph: &Graph) {
+        // Store node count for rendering
+        self.node_count = graph.node_count() as u32;
+
         // Create uniform buffer and bind group layout
         self.create_uniform_resources();
 
         // Create sphere geometry for nodes
         self.create_sphere_geometry();
+
+        // Create instance buffer for node rendering
+        self.create_instance_buffer();
 
         // Create render pipelines
         self.create_node_pipeline();
@@ -190,17 +204,26 @@ impl GraphRenderer {
             // Render nodes
             if let Some(node_pipeline) = &self.node_pipeline {
                 render_pass.set_pipeline(node_pipeline);
-                if let (Some(vertex_buf), Some(index_buf), Some(bind_group)) =
-                    (&self.sphere_vertex_buffer, &self.sphere_index_buffer, &self.uniform_bind_group) {
+                if let (Some(vertex_buf), Some(index_buf), Some(instance_buf), Some(bind_group)) =
+                    (&self.sphere_vertex_buffer, &self.sphere_index_buffer, &self.instance_buffer, &self.uniform_bind_group) {
 
                     render_pass.set_bind_group(0, bind_group, &[]);
                     render_pass.set_vertex_buffer(0, vertex_buf.slice(..));
-                    render_pass.set_vertex_buffer(1, layout.positions_buffer().slice(..));
+                    render_pass.set_vertex_buffer(1, layout.positions_buffer().slice(..)); // GPU layout positions
+                    render_pass.set_vertex_buffer(2, instance_buf.slice(..)); // Color/scale data
                     render_pass.set_index_buffer(index_buf.slice(..), wgpu::IndexFormat::Uint16);
 
-                    // Draw instanced spheres
-                    // In full implementation: calculate instance count from layout
-                    // render_pass.draw_indexed(0..self.sphere_index_count, 0, 0..node_count);
+                    // Draw instanced spheres for each node
+                    if self.node_count > 0 {
+                        render_pass.draw_indexed(0..self.sphere_index_count, 0, 0..self.node_count);
+                        log::info!("Rendering {} nodes with {} indices using GPU layout positions", self.node_count, self.sphere_index_count);
+                    }
+                } else {
+                    log::warn!("Missing rendering resources: vertex_buf={}, index_buf={}, instance_buf={}, bind_group={}",
+                              self.sphere_vertex_buffer.is_some(),
+                              self.sphere_index_buffer.is_some(),
+                              self.instance_buffer.is_some(),
+                              self.uniform_bind_group.is_some());
                 }
             }
         }
@@ -212,24 +235,106 @@ impl GraphRenderer {
     }
 
     fn create_uniform_resources(&mut self) {
-        // Create uniform buffer and bind group layout
-        // Simplified implementation - would need proper shader binding
+        // Create uniform bind group layout
+        let bind_group_layout = self.device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
+            label: Some("Uniform Bind Group Layout"),
+            entries: &[wgpu::BindGroupLayoutEntry {
+                binding: 0,
+                visibility: wgpu::ShaderStages::VERTEX | wgpu::ShaderStages::FRAGMENT,
+                ty: wgpu::BindingType::Buffer {
+                    ty: wgpu::BufferBindingType::Uniform,
+                    has_dynamic_offset: false,
+                    min_binding_size: None,
+                },
+                count: None,
+            }],
+        });
+
+        // Create uniform buffer
+        let uniform_buffer = self.device.create_buffer(&wgpu::BufferDescriptor {
+            label: Some("Uniform Buffer"),
+            size: std::mem::size_of::<UniformData>() as u64,
+            usage: wgpu::BufferUsages::UNIFORM | wgpu::BufferUsages::COPY_DST,
+            mapped_at_creation: false,
+        });
+
+        // Create bind group
+        let uniform_bind_group = self.device.create_bind_group(&wgpu::BindGroupDescriptor {
+            label: Some("Uniform Bind Group"),
+            layout: &bind_group_layout,
+            entries: &[wgpu::BindGroupEntry {
+                binding: 0,
+                resource: uniform_buffer.as_entire_binding(),
+            }],
+        });
+
+        self.uniform_buffer = Some(uniform_buffer);
+        self.uniform_bind_group = Some(uniform_bind_group);
+
+        // Store layout for pipeline creation
+        self.uniform_bind_group_layout = Some(bind_group_layout);
     }
 
     fn create_sphere_geometry(&mut self) {
-        // Generate UV sphere vertices and indices
-        // Simplified for now - would generate actual sphere mesh
-        self.sphere_index_count = 192; // Typical low-poly sphere
+        let (vertices, indices) = generate_sphere_geometry(8); // Low-poly sphere
+        self.sphere_index_count = indices.len() as u32;
+
+        self.sphere_vertex_buffer = Some(self.device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+            label: Some("Sphere Vertex Buffer"),
+            contents: bytemuck::cast_slice(&vertices),
+            usage: wgpu::BufferUsages::VERTEX,
+        }));
+
+        self.sphere_index_buffer = Some(self.device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+            label: Some("Sphere Index Buffer"),
+            contents: bytemuck::cast_slice(&indices),
+            usage: wgpu::BufferUsages::INDEX,
+        }));
+    }
+
+    fn create_instance_buffer(&mut self) {
+        // Create instance buffer for node color/scale data (positions come from GPU layout)
+        // Each instance: color (vec4) + scale (f32) = 5 floats per node
+        let instance_data: Vec<[f32; 5]> = (0..self.node_count)
+            .map(|i| {
+                // Vary colors to make nodes more visible
+                let hue = i as f32 / self.node_count as f32;
+                let r = (hue * 2.0 * std::f32::consts::PI).sin() * 0.5 + 0.5;
+                let g = ((hue + 0.33) * 2.0 * std::f32::consts::PI).sin() * 0.5 + 0.5;
+                let b = ((hue + 0.66) * 2.0 * std::f32::consts::PI).sin() * 0.5 + 0.5;
+
+                // color (4) + scale (1) = 5 floats total
+                [r, g, b, 1.0, 5.0] // Bright colorful spheres with large scale 5.0
+            })
+            .collect();
+
+        self.instance_buffer = Some(self.device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+            label: Some("Instance Buffer"),
+            contents: bytemuck::cast_slice(&instance_data),
+            usage: wgpu::BufferUsages::VERTEX | wgpu::BufferUsages::COPY_DST,
+        }));
+
+        log::info!("Created instance buffer with {} nodes", self.node_count);
     }
 
     fn create_node_pipeline(&mut self) {
-        // Create render pipeline for instanced sphere rendering
-        // Would use vertex and fragment shaders
+        if let Some(bind_group_layout) = &self.uniform_bind_group_layout {
+            let pipeline_builder = PipelineBuilder::new(self.device.clone());
+            self.node_pipeline = Some(pipeline_builder.create_node_pipeline(
+                bind_group_layout,
+                self.surface_config.format,
+            ));
+        }
     }
 
     fn create_edge_pipeline(&mut self) {
-        // Create render pipeline for instanced line rendering
-        // Would use geometry shader or instanced quads for thick lines
+        if let Some(bind_group_layout) = &self.uniform_bind_group_layout {
+            let pipeline_builder = PipelineBuilder::new(self.device.clone());
+            self.edge_pipeline = Some(pipeline_builder.create_edge_pipeline(
+                bind_group_layout,
+                self.surface_config.format,
+            ));
+        }
     }
 
     fn update_uniforms(&mut self, camera: &Camera, time: f32) {

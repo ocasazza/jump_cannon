@@ -59,9 +59,9 @@ impl PipelineBuilder {
                             },
                         ],
                     },
-                    // Instance buffer (node positions/colors)
+                    // GPU Layout positions buffer (from ForceDirectedGpu)
                     VertexBufferLayout {
-                        array_stride: std::mem::size_of::<[f32; 8]>() as wgpu::BufferAddress,
+                        array_stride: std::mem::size_of::<[f32; 3]>() as wgpu::BufferAddress,
                         step_mode: VertexStepMode::Instance,
                         attributes: &[
                             VertexAttribute {
@@ -69,13 +69,20 @@ impl PipelineBuilder {
                                 shader_location: 3,
                                 format: VertexFormat::Float32x3, // world_position
                             },
+                        ],
+                    },
+                    // Instance buffer (node colors/scale)
+                    VertexBufferLayout {
+                        array_stride: std::mem::size_of::<[f32; 5]>() as wgpu::BufferAddress,
+                        step_mode: VertexStepMode::Instance,
+                        attributes: &[
                             VertexAttribute {
-                                offset: std::mem::size_of::<[f32; 3]>() as wgpu::BufferAddress,
+                                offset: 0,
                                 shader_location: 4,
                                 format: VertexFormat::Float32x4, // color
                             },
                             VertexAttribute {
-                                offset: std::mem::size_of::<[f32; 7]>() as wgpu::BufferAddress,
+                                offset: std::mem::size_of::<[f32; 4]>() as wgpu::BufferAddress,
                                 shader_location: 5,
                                 format: VertexFormat::Float32, // scale
                             },
@@ -97,18 +104,12 @@ impl PipelineBuilder {
                 topology: wgpu::PrimitiveTopology::TriangleList,
                 strip_index_format: None,
                 front_face: wgpu::FrontFace::Ccw,
-                cull_mode: Some(wgpu::Face::Back),
+                cull_mode: None, // Disable culling for debugging
                 polygon_mode: wgpu::PolygonMode::Fill,
                 unclipped_depth: false,
                 conservative: false,
             },
-            depth_stencil: Some(wgpu::DepthStencilState {
-                format: wgpu::TextureFormat::Depth32Float,
-                depth_write_enabled: true,
-                depth_compare: wgpu::CompareFunction::Less,
-                stencil: wgpu::StencilState::default(),
-                bias: wgpu::DepthBiasState::default(),
-            }),
+            depth_stencil: None, // No depth testing for now
             multisample: wgpu::MultisampleState {
                 count: 1,
                 mask: !0,
@@ -208,13 +209,7 @@ impl PipelineBuilder {
                 unclipped_depth: false,
                 conservative: false,
             },
-            depth_stencil: Some(wgpu::DepthStencilState {
-                format: wgpu::TextureFormat::Depth32Float,
-                depth_write_enabled: false, // Edges behind nodes
-                depth_compare: wgpu::CompareFunction::Less,
-                stencil: wgpu::StencilState::default(),
-                bias: wgpu::DepthBiasState::default(),
-            }),
+            depth_stencil: None, // No depth testing for now
             multisample: wgpu::MultisampleState {
                 count: 1,
                 mask: !0,

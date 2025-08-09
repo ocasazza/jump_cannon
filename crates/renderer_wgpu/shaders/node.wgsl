@@ -32,9 +32,14 @@ struct Uniforms {
 fn vs_main(vertex: VertexInput, instance: InstanceInput) -> VertexOutput {
     var out: VertexOutput;
 
-    // Scale and position the sphere vertex
-    let scaled_pos = vertex.position * instance.scale * uniforms.node_size;
-    let world_pos = scaled_pos + instance.world_position;
+    // Use GPU layout positions with scaling that ensures visibility
+    // Normalize the layout positions to a reasonable scale
+    let layout_pos = instance.world_position * 0.5;  // Scale layout coordinates to fit camera view
+
+    // Create visible sphere geometry
+    let sphere_scale = 0.2;  // Fixed visible sphere size
+    let scaled_pos = vertex.position * sphere_scale;
+    let world_pos = scaled_pos + layout_pos;
 
     out.clip_position = uniforms.view_proj * vec4<f32>(world_pos, 1.0);
     out.world_pos = world_pos;
@@ -47,16 +52,6 @@ fn vs_main(vertex: VertexInput, instance: InstanceInput) -> VertexOutput {
 
 @fragment
 fn fs_main(in: VertexOutput) -> @location(0) vec4<f32> {
-    // Simple phong-like lighting
-    let light_dir = normalize(vec3<f32>(1.0, 1.0, 1.0));
-    let view_dir = normalize(uniforms.camera_pos - in.world_pos);
-    let normal = normalize(in.normal);
-
-    let ambient = 0.2;
-    let diffuse = max(0.0, dot(normal, light_dir)) * 0.6;
-    let specular = pow(max(0.0, dot(reflect(-light_dir, normal), view_dir)), 32.0) * 0.2;
-
-    let lighting = ambient + diffuse + specular;
-
-    return vec4<f32>(in.color.rgb * lighting, in.color.a);
+    // Use instance colors to see if nodes are rendering
+    return in.color;
 }

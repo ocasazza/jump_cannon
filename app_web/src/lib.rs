@@ -39,7 +39,7 @@ impl Default for GraphApp {
             window: None,
             shared_state: Arc::new(Mutex::new(SharedAppState::default())),
             camera: Camera::new(
-                glam::Vec3::new(0.0, 0.0, 10.0),
+                glam::Vec3::new(0.0, 0.0, 5.0),  // Closer to the nodes
                 glam::Vec3::ZERO,
                 glam::Vec3::Y,
                 45.0,
@@ -157,7 +157,7 @@ impl GraphApp {
             renderer.device(),
             renderer.queue(),
             &graph,
-            Viewport3D::default(),
+            Viewport3D { center: glam::Vec3::ZERO, radius: 4.0 }, // Small radius to fit camera view
             node_count as u32
         );
         log::info!("GPU layout initialized successfully");
@@ -190,15 +190,7 @@ impl GraphApp {
     fn resize(&mut self, new_size: PhysicalSize<u32>) {
         if new_size.width > 0 && new_size.height > 0 {
             // Update camera aspect ratio
-            self.camera = Camera::new(
-                glam::Vec3::new(0.0, 0.0, 10.0),
-                glam::Vec3::ZERO,
-                glam::Vec3::Y,
-                45.0,
-                new_size.width as f32 / new_size.height as f32,
-                0.1,
-                100.0,
-            );
+            self.camera.set_aspect_ratio(new_size.width as f32 / new_size.height as f32);
 
             // Resize the renderer if available
             if let Ok(mut state) = self.shared_state.lock() {

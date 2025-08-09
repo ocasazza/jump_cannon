@@ -39,7 +39,7 @@ impl Camera {
     }
 
     pub fn projection_matrix(&self) -> Mat4 {
-        Mat4::perspective_rh(self.fov, self.aspect, self.near, self.far)
+        Mat4::perspective_rh(self.fov.to_radians(), self.aspect, self.near, self.far)
     }
 
     pub fn view_proj_matrix(&self) -> Mat4 {
