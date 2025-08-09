@@ -1,0 +1,47 @@
+[workspace]
+members = [
+    "crates/graph_core",
+    "crates/layouts_cpu",
+    "crates/layouts_wgpu",
+    "crates/renderer_wgpu",
+    "app_web",
+    # Following members will be added/implemented next:
+    # "app_native",
+]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+version = "0.1.0"
+
+# Main package to hold examples
+[package]
+name = "jump_cannon"
+version = "0.1.0"
+edition = "2021"
+
+[[example]]
+name = "load_and_layout"
+path = "examples/load_and_layout.rs"
+
+[dependencies]
+graph_core = { path = "crates/graph_core" }
+layouts_cpu = { path = "crates/layouts_cpu" }
+
+[workspace.dependencies]
+glam = "0.30"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2.0.12"
+indexmap = "2"
+hashbrown = "0.15.5"
+
+# Render/layout related deps to be used in later crates (not referenced yet)
+bytemuck = { version = "1", features = ["derive"] }
+wgpu = "26.0.1"
+winit = "0.30"
+pollster = "0.4.0"
+# Additional dependencies for GUI and web
+egui = "0.29"
+egui-wgpu = "0.29"
+egui-winit = "0.29"

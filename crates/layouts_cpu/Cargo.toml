@@ -1,0 +1,9 @@
+[package]
+name = "layouts_cpu"
+version = "0.1.0"
+edition = "2021"
+description = "CPU-based layout algorithms for graph visualization."
+
+[dependencies]
+graph_core = { path = "../graph_core" }
+glam = { workspace = true }

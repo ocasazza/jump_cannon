@@ -1,0 +1,23 @@
+[build]
+# The index HTML file to drive the bundling process.
+target = "app_web/index.html"
+# Build in release mode for better performance
+release = true
+# The output dir for all final assets.
+dist = "dist"
+# The public URL from which assets are served.
+public_url = "/"
+
+[watch]
+# Paths to watch for changes
+watch = ["app_web/src", "crates"]
+# Paths to ignore
+ignore = ["target", "dist"]
+
+[serve]
+# The address to serve on
+address = "127.0.0.1"
+# The port to serve on
+port = 8080
+# Open browser automatically
+open = true

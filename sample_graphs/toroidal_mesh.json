@@ -1,0 +1,1066 @@
+{
+  "edges": [
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0
+      },
+      "source": "n0_0",
+      "target": "n0_1"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0.1
+      },
+      "source": "n0_1",
+      "target": "n0_2"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0.2
+      },
+      "source": "n0_2",
+      "target": "n0_3"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0.30000000000000004
+      },
+      "source": "n0_3",
+      "target": "n0_4"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0.4
+      },
+      "source": "n0_4",
+      "target": "n0_5"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0.5
+      },
+      "source": "n0_5",
+      "target": "n0_0"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0
+      },
+      "source": "n1_0",
+      "target": "n1_1"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0.1
+      },
+      "source": "n1_1",
+      "target": "n1_2"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0.2
+      },
+      "source": "n1_2",
+      "target": "n1_3"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0.30000000000000004
+      },
+      "source": "n1_3",
+      "target": "n1_4"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0.4
+      },
+      "source": "n1_4",
+      "target": "n1_5"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0.5
+      },
+      "source": "n1_5",
+      "target": "n1_0"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0
+      },
+      "source": "n2_0",
+      "target": "n2_1"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0.1
+      },
+      "source": "n2_1",
+      "target": "n2_2"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0.2
+      },
+      "source": "n2_2",
+      "target": "n2_3"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0.30000000000000004
+      },
+      "source": "n2_3",
+      "target": "n2_4"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0.4
+      },
+      "source": "n2_4",
+      "target": "n2_5"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0.5
+      },
+      "source": "n2_5",
+      "target": "n2_0"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0
+      },
+      "source": "n3_0",
+      "target": "n3_1"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0.1
+      },
+      "source": "n3_1",
+      "target": "n3_2"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0.2
+      },
+      "source": "n3_2",
+      "target": "n3_3"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0.30000000000000004
+      },
+      "source": "n3_3",
+      "target": "n3_4"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0.4
+      },
+      "source": "n3_4",
+      "target": "n3_5"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0.5
+      },
+      "source": "n3_5",
+      "target": "n3_0"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0
+      },
+      "source": "n4_0",
+      "target": "n4_1"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0.1
+      },
+      "source": "n4_1",
+      "target": "n4_2"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0.2
+      },
+      "source": "n4_2",
+      "target": "n4_3"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0.30000000000000004
+      },
+      "source": "n4_3",
+      "target": "n4_4"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0.4
+      },
+      "source": "n4_4",
+      "target": "n4_5"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0.5
+      },
+      "source": "n4_5",
+      "target": "n4_0"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0
+      },
+      "source": "n5_0",
+      "target": "n5_1"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0.1
+      },
+      "source": "n5_1",
+      "target": "n5_2"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0.2
+      },
+      "source": "n5_2",
+      "target": "n5_3"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0.30000000000000004
+      },
+      "source": "n5_3",
+      "target": "n5_4"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0.4
+      },
+      "source": "n5_4",
+      "target": "n5_5"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "horizontal",
+        "utilization": 0.5
+      },
+      "source": "n5_5",
+      "target": "n5_0"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0
+      },
+      "source": "n0_0",
+      "target": "n1_0"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0
+      },
+      "source": "n0_1",
+      "target": "n1_1"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0
+      },
+      "source": "n0_2",
+      "target": "n1_2"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0
+      },
+      "source": "n0_3",
+      "target": "n1_3"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0
+      },
+      "source": "n0_4",
+      "target": "n1_4"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0
+      },
+      "source": "n0_5",
+      "target": "n1_5"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0.1
+      },
+      "source": "n1_0",
+      "target": "n2_0"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0.1
+      },
+      "source": "n1_1",
+      "target": "n2_1"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0.1
+      },
+      "source": "n1_2",
+      "target": "n2_2"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0.1
+      },
+      "source": "n1_3",
+      "target": "n2_3"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0.1
+      },
+      "source": "n1_4",
+      "target": "n2_4"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0.1
+      },
+      "source": "n1_5",
+      "target": "n2_5"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0.2
+      },
+      "source": "n2_0",
+      "target": "n3_0"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0.2
+      },
+      "source": "n2_1",
+      "target": "n3_1"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0.2
+      },
+      "source": "n2_2",
+      "target": "n3_2"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0.2
+      },
+      "source": "n2_3",
+      "target": "n3_3"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0.2
+      },
+      "source": "n2_4",
+      "target": "n3_4"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0.2
+      },
+      "source": "n2_5",
+      "target": "n3_5"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0.30000000000000004
+      },
+      "source": "n3_0",
+      "target": "n4_0"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0.30000000000000004
+      },
+      "source": "n3_1",
+      "target": "n4_1"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0.30000000000000004
+      },
+      "source": "n3_2",
+      "target": "n4_2"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0.30000000000000004
+      },
+      "source": "n3_3",
+      "target": "n4_3"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0.30000000000000004
+      },
+      "source": "n3_4",
+      "target": "n4_4"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0.30000000000000004
+      },
+      "source": "n3_5",
+      "target": "n4_5"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0.4
+      },
+      "source": "n4_0",
+      "target": "n5_0"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0.4
+      },
+      "source": "n4_1",
+      "target": "n5_1"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0.4
+      },
+      "source": "n4_2",
+      "target": "n5_2"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0.4
+      },
+      "source": "n4_3",
+      "target": "n5_3"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0.4
+      },
+      "source": "n4_4",
+      "target": "n5_4"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0.4
+      },
+      "source": "n4_5",
+      "target": "n5_5"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0.5
+      },
+      "source": "n5_0",
+      "target": "n0_0"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0.5
+      },
+      "source": "n5_1",
+      "target": "n0_1"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0.5
+      },
+      "source": "n5_2",
+      "target": "n0_2"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0.5
+      },
+      "source": "n5_3",
+      "target": "n0_3"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0.5
+      },
+      "source": "n5_4",
+      "target": "n0_4"
+    },
+    {
+      "meta": {
+        "capacity": 1,
+        "direction": "vertical",
+        "utilization": 0.5
+      },
+      "source": "n5_5",
+      "target": "n0_5"
+    },
+    {
+      "meta": {
+        "capacity": 2,
+        "type": "express_link"
+      },
+      "source": "n0_0",
+      "target": "n2_2"
+    },
+    {
+      "meta": {
+        "capacity": 2,
+        "type": "express_link"
+      },
+      "source": "n1_1",
+      "target": "n3_3"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "n0_0",
+      "meta": {
+        "col": 0,
+        "congested": 0,
+        "high_traffic": 0,
+        "node_type": "router",
+        "row": 0,
+        "traffic": 0
+      }
+    },
+    {
+      "id": "n0_1",
+      "meta": {
+        "col": 1,
+        "congested": 0,
+        "high_traffic": 0,
+        "node_type": "router",
+        "row": 0,
+        "traffic": 0.1
+      }
+    },
+    {
+      "id": "n0_2",
+      "meta": {
+        "col": 2,
+        "congested": 0,
+        "high_traffic": 0,
+        "node_type": "router",
+        "row": 0,
+        "traffic": 0.2
+      }
+    },
+    {
+      "id": "n0_3",
+      "meta": {
+        "col": 3,
+        "congested": 0,
+        "high_traffic": 0,
+        "node_type": "router",
+        "row": 0,
+        "traffic": 0.30000000000000004
+      }
+    },
+    {
+      "id": "n0_4",
+      "meta": {
+        "col": 4,
+        "congested": 0,
+        "high_traffic": 0,
+        "node_type": "router",
+        "row": 0,
+        "traffic": 0.4
+      }
+    },
+    {
+      "id": "n0_5",
+      "meta": {
+        "col": 5,
+        "congested": 0,
+        "high_traffic": 0,
+        "node_type": "router",
+        "row": 0,
+        "traffic": 0.5
+      }
+    },
+    {
+      "id": "n1_0",
+      "meta": {
+        "col": 0,
+        "congested": 0,
+        "high_traffic": 0,
+        "node_type": "router",
+        "row": 1,
+        "traffic": 0.1
+      }
+    },
+    {
+      "id": "n1_1",
+      "meta": {
+        "col": 1,
+        "congested": 0,
+        "high_traffic": 0,
+        "node_type": "router",
+        "row": 1,
+        "traffic": 0.2
+      }
+    },
+    {
+      "id": "n1_2",
+      "meta": {
+        "col": 2,
+        "congested": 0,
+        "high_traffic": 0,
+        "node_type": "router",
+        "row": 1,
+        "traffic": 0.30000000000000004
+      }
+    },
+    {
+      "id": "n1_3",
+      "meta": {
+        "col": 3,
+        "congested": 0,
+        "high_traffic": 0,
+        "node_type": "router",
+        "row": 1,
+        "traffic": 0.4
+      }
+    },
+    {
+      "id": "n1_4",
+      "meta": {
+        "col": 4,
+        "congested": 0,
+        "high_traffic": 0,
+        "node_type": "router",
+        "row": 1,
+        "traffic": 0.5
+      }
+    },
+    {
+      "id": "n1_5",
+      "meta": {
+        "col": 5,
+        "congested": 0,
+        "high_traffic": 0,
+        "node_type": "router",
+        "row": 1,
+        "traffic": 0.6000000000000001
+      }
+    },
+    {
+      "id": "n2_0",
+      "meta": {
+        "col": 0,
+        "congested": 0,
+        "high_traffic": 0,
+        "node_type": "router",
+        "row": 2,
+        "traffic": 0.2
+      }
+    },
+    {
+      "id": "n2_1",
+      "meta": {
+        "col": 1,
+        "congested": 0,
+        "high_traffic": 0,
+        "node_type": "router",
+        "row": 2,
+        "traffic": 0.30000000000000004
+      }
+    },
+    {
+      "id": "n2_2",
+      "meta": {
+        "col": 2,
+        "congested": 0,
+        "high_traffic": 0,
+        "node_type": "router",
+        "row": 2,
+        "traffic": 0.4
+      }
+    },
+    {
+      "id": "n2_3",
+      "meta": {
+        "col": 3,
+        "congested": 0,
+        "high_traffic": 0,
+        "node_type": "router",
+        "row": 2,
+        "traffic": 0.5
+      }
+    },
+    {
+      "id": "n2_4",
+      "meta": {
+        "col": 4,
+        "congested": 0,
+        "high_traffic": 0,
+        "node_type": "router",
+        "row": 2,
+        "traffic": 0.6000000000000001
+      }
+    },
+    {
+      "id": "n2_5",
+      "meta": {
+        "col": 5,
+        "congested": 0,
+        "high_traffic": 1,
+        "node_type": "router",
+        "row": 2,
+        "traffic": 0.7000000000000001
+      }
+    },
+    {
+      "id": "n3_0",
+      "meta": {
+        "col": 0,
+        "congested": 0,
+        "high_traffic": 0,
+        "node_type": "router",
+        "row": 3,
+        "traffic": 0.30000000000000004
+      }
+    },
+    {
+      "id": "n3_1",
+      "meta": {
+        "col": 1,
+        "congested": 0,
+        "high_traffic": 0,
+        "node_type": "router",
+        "row": 3,
+        "traffic": 0.4
+      }
+    },
+    {
+      "id": "n3_2",
+      "meta": {
+        "col": 2,
+        "congested": 0,
+        "high_traffic": 0,
+        "node_type": "router",
+        "row": 3,
+        "traffic": 0.5
+      }
+    },
+    {
+      "id": "n3_3",
+      "meta": {
+        "col": 3,
+        "congested": 0,
+        "high_traffic": 0,
+        "node_type": "router",
+        "row": 3,
+        "traffic": 0.6000000000000001
+      }
+    },
+    {
+      "id": "n3_4",
+      "meta": {
+        "col": 4,
+        "congested": 0,
+        "high_traffic": 1,
+        "node_type": "router",
+        "row": 3,
+        "traffic": 0.7000000000000001
+      }
+    },
+    {
+      "id": "n3_5",
+      "meta": {
+        "col": 5,
+        "congested": 0,
+        "high_traffic": 1,
+        "node_type": "router",
+        "row": 3,
+        "traffic": 0.8
+      }
+    },
+    {
+      "id": "n4_0",
+      "meta": {
+        "col": 0,
+        "congested": 0,
+        "high_traffic": 0,
+        "node_type": "router",
+        "row": 4,
+        "traffic": 0.4
+      }
+    },
+    {
+      "id": "n4_1",
+      "meta": {
+        "col": 1,
+        "congested": 0,
+        "high_traffic": 0,
+        "node_type": "router",
+        "row": 4,
+        "traffic": 0.5
+      }
+    },
+    {
+      "id": "n4_2",
+      "meta": {
+        "col": 2,
+        "congested": 0,
+        "high_traffic": 0,
+        "node_type": "router",
+        "row": 4,
+        "traffic": 0.6000000000000001
+      }
+    },
+    {
+      "id": "n4_3",
+      "meta": {
+        "col": 3,
+        "congested": 0,
+        "high_traffic": 1,
+        "node_type": "router",
+        "row": 4,
+        "traffic": 0.7000000000000001
+      }
+    },
+    {
+      "id": "n4_4",
+      "meta": {
+        "col": 4,
+        "congested": 0,
+        "high_traffic": 1,
+        "node_type": "router",
+        "row": 4,
+        "traffic": 0.8
+      }
+    },
+    {
+      "id": "n4_5",
+      "meta": {
+        "col": 5,
+        "congested": 0,
+        "high_traffic": 1,
+        "node_type": "router",
+        "row": 4,
+        "traffic": 0.9
+      }
+    },
+    {
+      "id": "n5_0",
+      "meta": {
+        "col": 0,
+        "congested": 0,
+        "high_traffic": 0,
+        "node_type": "router",
+        "row": 5,
+        "traffic": 0.5
+      }
+    },
+    {
+      "id": "n5_1",
+      "meta": {
+        "col": 1,
+        "congested": 0,
+        "high_traffic": 0,
+        "node_type": "router",
+        "row": 5,
+        "traffic": 0.6000000000000001
+      }
+    },
+    {
+      "id": "n5_2",
+      "meta": {
+        "col": 2,
+        "congested": 0,
+        "high_traffic": 1,
+        "node_type": "router",
+        "row": 5,
+        "traffic": 0.7000000000000001
+      }
+    },
+    {
+      "id": "n5_3",
+      "meta": {
+        "col": 3,
+        "congested": 0,
+        "high_traffic": 1,
+        "node_type": "router",
+        "row": 5,
+        "traffic": 0.8
+      }
+    },
+    {
+      "id": "n5_4",
+      "meta": {
+        "col": 4,
+        "congested": 0,
+        "high_traffic": 1,
+        "node_type": "router",
+        "row": 5,
+        "traffic": 0.9
+      }
+    },
+    {
+      "id": "n5_5",
+      "meta": {
+        "col": 5,
+        "congested": 0,
+        "high_traffic": 1,
+        "node_type": "router",
+        "row": 5,
+        "traffic": 1
+      }
+    }
+  ]
+}

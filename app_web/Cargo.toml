@@ -1,0 +1,65 @@
+[package]
+name = "app_web"
+version = "0.1.0"
+edition = "2021"
+description = "Web application for Jump Cannon graph renderer."
+
+[lib]
+crate-type = ["cdylib"]
+
+[features]
+default = ["console_error_panic_hook"]
+
+[dependencies]
+graph_core = { path = "../crates/graph_core" }
+layouts_cpu = { path = "../crates/layouts_cpu" }
+glam = { workspace = true }
+
+# WASM and web bindings
+wasm-bindgen = "0.2"
+js-sys = "0.3"
+console_error_panic_hook = { version = "0.1", optional = true }
+wasm-logger = "0.2"
+
+# Async runtime for WASM
+wasm-bindgen-futures = "0.4"
+
+# Graphics and GUI
+wgpu = { version = "26.0.1", workspace = true, features = ["web", "webgl"] }
+renderer_wgpu = { path = "../crates/renderer_wgpu" }
+layouts_wgpu = { path = "../crates/layouts_wgpu" }
+winit = { workspace = true }
+bytemuck = { version = "1.14", features = ["derive"] }
+
+# Logging
+log = "0.4"
+pollster = { workspace = true }
+console_log = "1.0"
+env_logger = "0.10"
+cfg-if = "1.0"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+console_error_panic_hook = "0.1.6"
+console_log = "1.0"
+wasm-bindgen-futures = "0.4"
+wasm-bindgen = "0.2"
+
+[dependencies.web-sys]
+version = "0.3"
+features = [
+  "console",
+  "Document",
+  "Element",
+  "Event",
+  "EventTarget",
+  "HtmlCanvasElement",
+  "HtmlElement",
+  "HtmlButtonElement",
+  "Window",
+  "Performance",
+  "CanvasRenderingContext2d",
+  "ImageData",
+  "MouseEvent",
+  "WheelEvent",
+  "DomRect",
+]

@@ -1,0 +1,13 @@
+[package]
+name = "graph_core"
+version = "0.1.0"
+edition = "2021"
+description = "Core graph model, JSON IO, and CPU layout trait interface."
+
+[dependencies]
+glam = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+indexmap = { workspace = true }
+hashbrown = { workspace = true }
