@@ -1,0 +1,48 @@
+{
+  "nodes": [
+    {
+      "id": "A",
+      "meta": {
+        "type": "simple",
+        "value": 1
+      }
+    },
+    {
+      "id": "B",
+      "meta": {
+        "type": "simple",
+        "value": 2
+      }
+    },
+    {
+      "id": "C",
+      "meta": {
+        "type": "simple",
+        "value": 3
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "A",
+      "target": "B",
+      "meta": {
+        "weight": 1.0
+      }
+    },
+    {
+      "source": "B",
+      "target": "C",
+      "meta": {
+        "weight": 1.0
+      }
+    },
+    {
+      "source": "C",
+      "target": "A",
+      "meta": {
+        "weight": 1.0
+      }
+    }
+  ]
+}

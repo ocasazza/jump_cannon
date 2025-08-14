@@ -25,11 +25,19 @@ wasm-logger = "0.2"
 wasm-bindgen-futures = "0.4"
 
 # Graphics and GUI
-wgpu = { version = "26.0.1", workspace = true, features = ["web", "webgl"] }
-renderer_wgpu = { path = "../crates/renderer_wgpu" }
+wgpu = { version = "25.0.2", workspace = true, features = ["webgl"] }
 layouts_wgpu = { path = "../crates/layouts_wgpu" }
 winit = { workspace = true }
 bytemuck = { version = "1.14", features = ["derive"] }
+thiserror = { workspace = true }
+
+# egui for native GUI
+egui = { version = "0.32", default-features = false, features = ["bytemuck"] }
+egui-wgpu = { version = "0.32", default-features = false }
+egui-winit = { version = "0.32", default-features = false }
+
+# File embedding for samples
+include_dir = "0.7"
 
 # Logging
 log = "0.4"

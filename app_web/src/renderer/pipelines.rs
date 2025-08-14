@@ -1,5 +1,5 @@
 use wgpu::{
-    BindGroupLayout, Device, RenderPipeline, VertexAttribute, VertexBufferLayout,
+    BindGroupLayout, RenderPipeline, VertexAttribute, VertexBufferLayout,
     VertexFormat, VertexStepMode,
 };
 
@@ -19,7 +19,7 @@ impl PipelineBuilder {
     ) -> RenderPipeline {
         let shader = self.device.create_shader_module(wgpu::ShaderModuleDescriptor {
             label: Some("Node Shader"),
-            source: wgpu::ShaderSource::Wgsl(include_str!("../shaders/node.wgsl").into()),
+            source: wgpu::ShaderSource::Wgsl(include_str!("./shaders/node.wgsl").into()),
         });
 
         let pipeline_layout = self.device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
@@ -126,7 +126,7 @@ impl PipelineBuilder {
     ) -> RenderPipeline {
         let shader = self.device.create_shader_module(wgpu::ShaderModuleDescriptor {
             label: Some("Edge Shader"),
-            source: wgpu::ShaderSource::Wgsl(include_str!("../shaders/edge.wgsl").into()),
+            source: wgpu::ShaderSource::Wgsl(include_str!("./shaders/edge.wgsl").into()),
         });
 
         let pipeline_layout = self.device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {

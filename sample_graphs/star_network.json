@@ -1,0 +1,83 @@
+{
+  "nodes": [
+    {
+      "id": "center",
+      "meta": {
+        "type": "hub",
+        "importance": 10
+      }
+    },
+    {
+      "id": "node1",
+      "meta": {
+        "type": "leaf",
+        "importance": 1
+      }
+    },
+    {
+      "id": "node2",
+      "meta": {
+        "type": "leaf",
+        "importance": 1
+      }
+    },
+    {
+      "id": "node3",
+      "meta": {
+        "type": "leaf",
+        "importance": 1
+      }
+    },
+    {
+      "id": "node4",
+      "meta": {
+        "type": "leaf",
+        "importance": 1
+      }
+    },
+    {
+      "id": "node5",
+      "meta": {
+        "type": "leaf",
+        "importance": 1
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "center",
+      "target": "node1",
+      "meta": {
+        "weight": 1.5
+      }
+    },
+    {
+      "source": "center",
+      "target": "node2",
+      "meta": {
+        "weight": 1.5
+      }
+    },
+    {
+      "source": "center",
+      "target": "node3",
+      "meta": {
+        "weight": 1.5
+      }
+    },
+    {
+      "source": "center",
+      "target": "node4",
+      "meta": {
+        "weight": 1.5
+      }
+    },
+    {
+      "source": "center",
+      "target": "node5",
+      "meta": {
+        "weight": 1.5
+      }
+    }
+  ]
+}

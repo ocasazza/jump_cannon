@@ -156,3 +156,26 @@ The tool supports JSON graphs with flexible metadata:
 ## License
 
 [To be determined]
+
+# ToDo(s)
+
+## AI workflow
+- Write cline rules
+- Architecture, development & administration docs
+
+## Iterative Development
+- add debug flags to the cli
+- setup automated performancing profiling per GGL version
+- release test results and coverage report per GGL version
+- dashboard to track test results, coverage reports, and performance profiles over time
+
+
+## Misc
+- Move example files into main lib
+```
+can you move the @client/examples into the main lib?
+
+Then make sure the tests example_tests run for the libs tests not the client's tests? The other crates should then import the examples from the main lib
+
+Additionally, can you make sure all these .ggl files are moved into the same folder as the afformentioned examples folder but all in a nested sub-folder examples/features
+```

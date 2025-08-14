@@ -1,11 +1,11 @@
-use crate::{Camera, RenderConfig, UniformData};
-use crate::pipelines::{PipelineBuilder, generate_sphere_geometry, generate_quad_geometry};
+use crate::renderer::{Camera, RenderConfig, UniformData};
+use crate::renderer::pipelines::{PipelineBuilder, generate_sphere_geometry};
 use graph_core::Graph;
 use layouts_wgpu::LayoutAlgorithmGpu;
-use wgpu::{Device, Queue, Surface, SurfaceConfiguration, TextureView, Buffer, RenderPipeline, BindGroup, BindGroupLayout, Texture};
+use wgpu::{Device, Queue, Surface, SurfaceConfiguration, Buffer, RenderPipeline, BindGroup, BindGroupLayout};
 use wgpu::util::DeviceExt;
 use winit::window::Window;
-use std::sync::Arc;
+use crate::egui_integration::EguiIntegration;
 
 pub struct GraphRenderer {
     device: Device,
@@ -156,11 +156,14 @@ impl GraphRenderer {
         self.create_edge_pipeline();
     }
 
-    pub fn render<T: LayoutAlgorithmGpu>(
+    pub fn render(
         &mut self,
         camera: &Camera,
-        layout: &T,
-        time: f32
+        layout: &dyn LayoutAlgorithmGpu,
+        time: f32,
+        egui_integration: &mut EguiIntegration,
+        full_output: egui::FullOutput,
+        window: &Window,
     ) -> Result<(), wgpu::SurfaceError> {
         // Update uniforms
         self.update_uniforms(camera, time);
@@ -168,67 +171,55 @@ impl GraphRenderer {
         let output = self.surface.get_current_texture()?;
         let view = output.texture.create_view(&wgpu::TextureViewDescriptor::default());
 
-        let mut encoder = self.device.create_command_encoder(&wgpu::CommandEncoderDescriptor {
-            label: Some("Render Encoder"),
-        });
+        // Prepare egui render data with proper scaling
+        let pixels_per_point = window.scale_factor() as f32;
+        let screen_descriptor = egui_wgpu::ScreenDescriptor {
+            size_in_pixels: [self.surface_config.width, self.surface_config.height],
+            pixels_per_point,
+        };
 
-        {
-            let mut render_pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
-                label: Some("Render Pass"),
-                color_attachments: &[Some(wgpu::RenderPassColorAttachment {
-                    view: &view,
-                    resolve_target: None,
-                    ops: wgpu::Operations {
-                        load: wgpu::LoadOp::Clear(wgpu::Color {
-                            r: self.config.background_color[0] as f64,
-                            g: self.config.background_color[1] as f64,
-                            b: self.config.background_color[2] as f64,
-                            a: self.config.background_color[3] as f64,
-                        }),
-                        store: wgpu::StoreOp::Store,
-                    },
-                    depth_slice: None,
-                })],
-                depth_stencil_attachment: None,
-                occlusion_query_set: None,
-                timestamp_writes: None,
-            });
+        // Ensure egui context has the correct pixels_per_point
+        egui_integration.context.set_pixels_per_point(pixels_per_point);
+        let paint_jobs = egui_integration.context.tessellate(full_output.shapes, screen_descriptor.pixels_per_point);
+        egui_integration.state.handle_platform_output(window, full_output.platform_output);
 
-            // Render edges first (so they appear behind nodes)
-            if let Some(edge_pipeline) = &self.edge_pipeline {
-                render_pass.set_pipeline(edge_pipeline);
-                // Bind layout positions buffer as instance data
-                // In full implementation: bind edge indices and render instanced lines
-            }
-
-            // Render nodes
-            if let Some(node_pipeline) = &self.node_pipeline {
-                render_pass.set_pipeline(node_pipeline);
-                if let (Some(vertex_buf), Some(index_buf), Some(instance_buf), Some(bind_group)) =
-                    (&self.sphere_vertex_buffer, &self.sphere_index_buffer, &self.instance_buffer, &self.uniform_bind_group) {
-
-                    render_pass.set_bind_group(0, bind_group, &[]);
-                    render_pass.set_vertex_buffer(0, vertex_buf.slice(..));
-                    render_pass.set_vertex_buffer(1, layout.positions_buffer().slice(..)); // GPU layout positions
-                    render_pass.set_vertex_buffer(2, instance_buf.slice(..)); // Color/scale data
-                    render_pass.set_index_buffer(index_buf.slice(..), wgpu::IndexFormat::Uint16);
-
-                    // Draw instanced spheres for each node
-                    if self.node_count > 0 {
-                        render_pass.draw_indexed(0..self.sphere_index_count, 0, 0..self.node_count);
-                        log::info!("Rendering {} nodes with {} indices using GPU layout positions", self.node_count, self.sphere_index_count);
-                    }
-                } else {
-                    log::warn!("Missing rendering resources: vertex_buf={}, index_buf={}, instance_buf={}, bind_group={}",
-                              self.sphere_vertex_buffer.is_some(),
-                              self.sphere_index_buffer.is_some(),
-                              self.instance_buffer.is_some(),
-                              self.uniform_bind_group.is_some());
-                }
-            }
+        // Handle texture updates - this is critical for font rendering
+        for (id, image_delta) in &full_output.textures_delta.set {
+            log::info!("Updating texture: {:?}", id);
+            egui_integration.renderer.update_texture(&self.device, &self.queue, *id, image_delta);
         }
 
-        self.queue.submit(std::iter::once(encoder.finish()));
+        // Log if no textures are being set (this indicates the font atlas issue)
+        if full_output.textures_delta.set.is_empty() {
+            log::warn!("No textures in delta set - font atlas may not be uploaded");
+        }
+
+        // Create encoder for egui buffer updates
+        let mut egui_encoder = self.device.create_command_encoder(&wgpu::CommandEncoderDescriptor {
+            label: Some("Egui Buffer Update Encoder"),
+        });
+
+        egui_integration.renderer.update_buffers(&self.device, &self.queue, &mut egui_encoder, &paint_jobs, &screen_descriptor);
+
+        // Submit egui buffer updates
+        self.queue.submit(std::iter::once(egui_encoder.finish()));
+
+        // Create encoder for main render pass
+        let mut encoder = self.device.create_command_encoder(&wgpu::CommandEncoderDescriptor {
+            label: Some("Main Render Encoder"),
+        });
+
+        // Combined Render Pass
+        self.render_frame(&mut encoder, &view, layout, &paint_jobs, &screen_descriptor, egui_integration);
+
+        let command_buffer = encoder.finish();
+
+        for x in &full_output.textures_delta.free {
+            egui_integration.renderer.free_texture(x);
+        }
+
+        // Submit main render commands
+        self.queue.submit(std::iter::once(command_buffer));
         output.present();
 
         Ok(())
@@ -337,6 +328,71 @@ impl GraphRenderer {
         }
     }
 
+    fn render_frame(
+        &mut self,
+        encoder: &mut wgpu::CommandEncoder,
+        view: &wgpu::TextureView,
+        layout: &dyn LayoutAlgorithmGpu,
+        paint_jobs: &[egui::ClippedPrimitive],
+        screen_descriptor: &egui_wgpu::ScreenDescriptor,
+        egui_integration: &mut EguiIntegration,
+    ) {
+        // 3D rendering pass
+        {
+            let mut render_pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
+                label: Some("3D Render Pass"),
+                color_attachments: &[Some(wgpu::RenderPassColorAttachment {
+                    view,
+                    resolve_target: None,
+                    ops: wgpu::Operations {
+                        load: wgpu::LoadOp::Clear(wgpu::Color::BLACK),
+                        store: wgpu::StoreOp::Store,
+                    },
+                })],
+                depth_stencil_attachment: None,
+                occlusion_query_set: None,
+                timestamp_writes: None,
+            });
+
+            // 3D rendering
+            if let Some(node_pipeline) = &self.node_pipeline {
+                render_pass.set_pipeline(node_pipeline);
+                 if let (Some(vertex_buf), Some(index_buf), Some(instance_buf), Some(bind_group)) =
+                    (&self.sphere_vertex_buffer, &self.sphere_index_buffer, &self.instance_buffer, &self.uniform_bind_group) {
+                    render_pass.set_bind_group(0, bind_group, &[]);
+                    render_pass.set_vertex_buffer(0, vertex_buf.slice(..));
+                    render_pass.set_vertex_buffer(1, layout.positions_buffer().slice(..));
+                    render_pass.set_vertex_buffer(2, instance_buf.slice(..));
+                    render_pass.set_index_buffer(index_buf.slice(..), wgpu::IndexFormat::Uint16);
+                    if self.node_count > 0 {
+                        render_pass.draw_indexed(0..self.sphere_index_count, 0, 0..self.node_count);
+                    }
+                }
+            }
+        }
+
+        // UI rendering pass - use the exact pattern from the working template
+        {
+            let ui_render_pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
+                label: Some("egui main render pass"),
+                color_attachments: &[Some(wgpu::RenderPassColorAttachment {
+                    view,
+                    resolve_target: None,
+                    ops: wgpu::Operations {
+                        load: wgpu::LoadOp::Load, // Load existing content from 3D pass
+                        store: wgpu::StoreOp::Store,
+                    },
+                })],
+                depth_stencil_attachment: None,
+                occlusion_query_set: None,
+                timestamp_writes: None,
+            });
+
+            // Use forget_lifetime() to solve the lifetime issue - this is the key fix!
+            egui_integration.renderer.render(&mut ui_render_pass.forget_lifetime(), paint_jobs, screen_descriptor);
+        }
+    }
+
     fn update_uniforms(&mut self, camera: &Camera, time: f32) {
         if let Some(uniform_buffer) = &self.uniform_buffer {
             let uniform_data = UniformData::new(
@@ -373,5 +429,33 @@ impl GraphRenderer {
 
     pub fn surface_format(&self) -> wgpu::TextureFormat {
         self.surface_config.format
+    }
+
+    pub fn surface_config(&self) -> &wgpu::SurfaceConfiguration {
+        &self.surface_config
+    }
+
+    pub fn render_3d_content(
+        &self,
+        render_pass: &mut wgpu::RenderPass,
+        camera: &Camera,
+        layout: &dyn LayoutAlgorithmGpu,
+        _time: f32,
+    ) {
+        // 3D rendering
+        if let Some(node_pipeline) = &self.node_pipeline {
+            render_pass.set_pipeline(node_pipeline);
+             if let (Some(vertex_buf), Some(index_buf), Some(instance_buf), Some(bind_group)) =
+                (&self.sphere_vertex_buffer, &self.sphere_index_buffer, &self.instance_buffer, &self.uniform_bind_group) {
+                render_pass.set_bind_group(0, bind_group, &[]);
+                render_pass.set_vertex_buffer(0, vertex_buf.slice(..));
+                render_pass.set_vertex_buffer(1, layout.positions_buffer().slice(..));
+                render_pass.set_vertex_buffer(2, instance_buf.slice(..));
+                render_pass.set_index_buffer(index_buf.slice(..), wgpu::IndexFormat::Uint16);
+                if self.node_count > 0 {
+                    render_pass.draw_indexed(0..self.sphere_index_count, 0, 0..self.node_count);
+                }
+            }
+        }
     }
 }

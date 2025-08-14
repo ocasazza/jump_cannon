@@ -3,7 +3,6 @@ members = [
     "crates/graph_core",
     "crates/layouts_cpu",
     "crates/layouts_wgpu",
-    "crates/renderer_wgpu",
     "app_web",
     # Following members will be added/implemented next:
     # "app_native",
@@ -38,10 +37,10 @@ hashbrown = "0.15.5"
 
 # Render/layout related deps to be used in later crates (not referenced yet)
 bytemuck = { version = "1", features = ["derive"] }
-wgpu = "26.0.1"
+wgpu = "25.0.2"
 winit = "0.30"
 pollster = "0.4.0"
 # Additional dependencies for GUI and web
-egui = "0.29"
-egui-wgpu = "0.29"
-egui-winit = "0.29"
+egui = "0.32"
+egui-wgpu = "0.32"
+egui-winit = "0.32"
